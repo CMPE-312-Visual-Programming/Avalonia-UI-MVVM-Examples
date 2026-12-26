@@ -4,6 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Width="800" Height="200"
+        Background="Chocolate"
+        WindowStartupLocation="CenterScreen"
         x:Class="Avalonia_UI_MVVM_Examples.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
@@ -15,8 +18,21 @@
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+    <ItemsControl ItemsSource="{Binding NumberListGenerator.Numbers}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10"/>
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+    </ItemsControl>
+        <StackPanel Orientation="Horizontal">
+            <Button VerticalAlignment="Center" Content="Generate Numbers" Command="{Binding GenerateNumbersCommand}"/>
+            <Button VerticalAlignment="Center" Content="Sort Numbers - Increase" IsVisible="{Binding IsButtonVisible}" Command="{Binding IncreaseSortCommand}"/>
+            <Button VerticalAlignment="Center" Content="Sort Numbers - Decrease" IsVisible="{Binding IsButtonVisible}" Command="{Binding DecreaseSortCommand}"/>
+        </StackPanel>
+    </StackPanel>
 
+    
 </Window>
